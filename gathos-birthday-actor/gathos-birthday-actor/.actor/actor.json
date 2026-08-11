@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "gathos-birthday-scene-generator",
+  "title": "Gathos Birthday Scene Generator",
+  "description": "Turns uploaded photos into animated birthday-party video clips using the Gathos ti2av video-generation API.",
+  "version": "3.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

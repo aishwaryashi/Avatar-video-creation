@@ -1,0 +1,15 @@
+{
+  "name": "gathos-birthday-scene-generator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apify actor that turns uploaded photos into birthday-scene videos via the Gathos video-generation API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "axios": "^1.7.7",
+    "form-data": "^4.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "avatar-generator-gathos",
+  "title": "AI Avatar Generator (Gathos)",
+  "description": "Turns an uploaded photo into a recognizable stylized avatar using the Gathos image-to-image API, preserving facial identity.",
+  "version": "0.3",
+  "meta": {
+    "templateId": "node-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile"
+}

@@ -1,0 +1,93 @@
+{
+  "title": "Gathos Birthday Scene Generator Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "gathosApiKey": {
+      "title": "Gathos API Key",
+      "type": "string",
+      "description": "Your Gathos vid_live_* key from the Gathos dashboard (API Keys tab).",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "images": {
+      "title": "Photos (URLs or local paths)",
+      "type": "array",
+      "description": "One entry per photo. Use a public https URL (recommended for cloud runs) OR an absolute local file path (only works when the actor runs locally, e.g. via 'apify run'). One birthday clip is generated per photo, in the order given.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "personName": {
+      "title": "Birthday person's name",
+      "type": "string",
+      "description": "Name used in the auto-generated birthday prompt (ignored if customPrompt is set).",
+      "editor": "textfield",
+      "default": "the birthday star"
+    },
+    "age": {
+      "title": "Age turning (optional)",
+      "type": "integer",
+      "description": "Optional age, added to the auto-generated prompt as 'turning N' (ignored if customPrompt is set).",
+      "editor": "number"
+    },
+    "style": {
+      "title": "Visual style",
+      "type": "string",
+      "description": "Gathos style label sent with each clip request (fixed strength 1.0 internally when provided).",
+      "editor": "select",
+      "enum": ["Anime", "Stylized 3D", "New 3D", "Warm 3D", "Cinematic", "2D Flat", "Ghibli", "Wool"],
+      "default": "Cinematic"
+    },
+    "customPrompt": {
+      "title": "Custom prompt (optional override)",
+      "type": "string",
+      "editor": "textarea",
+      "description": "If set, this exact text is sent as the prompt for every clip instead of the auto-generated birthday prompt."
+    },
+    "numFrames": {
+      "title": "Frame count",
+      "type": "integer",
+      "editor": "number",
+      "default": 121,
+      "description": "Requested frame count; auto-snapped to the nearest valid LTX value (9-513, step 8) before sending."
+    },
+    "generateAudio": {
+      "title": "Generate AI audio",
+      "type": "boolean",
+      "default": false,
+      "description": "Omit/true = Gathos generates ambient audio for the clip. False = silent, video-only MP4."
+    },
+    "preventText": {
+      "title": "Suppress burned-in captions/text",
+      "type": "boolean",
+      "description": "When true, asks Gathos to add text-suppression terms so clips avoid burned-in captions or title cards.",
+      "default": true
+    },
+    "runId": {
+      "title": "Run ID (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Stable identifier reused across retries of this run. Auto-generated if left blank."
+    },
+    "pollEndpoint": {
+      "title": "Poll endpoint template",
+      "type": "string",
+      "editor": "textfield",
+      "default": "https://gathos.com/api/v1/video-generation/jobs/{job_id}",
+      "description": "GET URL used to poll job status ({job_id} is replaced automatically). Verify the exact path against Gathos's 'Polling Jobs' docs page and edit if it differs."
+    },
+    "pollIntervalSecs": {
+      "title": "Poll interval (seconds)",
+      "type": "integer",
+      "description": "How long to wait between status checks while a clip is rendering.",
+      "default": 10
+    },
+    "pollTimeoutSecs": {
+      "title": "Poll timeout per clip (seconds)",
+      "type": "integer",
+      "description": "Maximum time to keep polling a single clip before giving up and moving on.",
+      "default": 600
+    }
+  },
+  "required": ["gathosApiKey", "images"]
+}

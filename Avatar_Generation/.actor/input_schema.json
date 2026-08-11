@@ -1,0 +1,85 @@
+{
+  "title": "Avatar Generator Input",
+  "description": "Upload a photo and get back a stylized avatar that preserves the person's facial identity.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apiKey": {
+      "title": "Gathos API key",
+      "type": "string",
+      "description": "Gathos image-to-image API key (starts with i2i_live_).",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "image": {
+      "title": "Photo",
+      "type": "string",
+      "description": "Upload a clear, front-facing, well-lit photo of the person's face.",
+      "editor": "fileupload"
+    },
+    "prompt": {
+      "title": "Avatar prompt",
+      "type": "string",
+      "description": "Instruction used to turn the photo into an avatar. Edit this if you want a different style — identity-preservation language is included by default.",
+      "editor": "textarea",
+      "default": "Keep this exact photo unchanged — same person, same face, same skin tone, same hair, same eyes. Only restyle it as a clean flat-illustration avatar. Do not regenerate or reinterpret the face."
+    },
+    "width": {
+      "title": "Output width",
+      "type": "integer",
+      "description": "Output image width in pixels.",
+      "editor": "number",
+      "default": 896
+    },
+    "height": {
+      "title": "Output height",
+      "type": "integer",
+      "description": "Output image height in pixels.",
+      "editor": "number",
+      "default": 1152
+    },
+    "steps": {
+      "title": "Steps",
+      "type": "integer",
+      "description": "Diffusion steps. Higher can mean better quality but slower generation.",
+      "editor": "number",
+      "default": 8
+    },
+    "guidance": {
+      "title": "Guidance",
+      "type": "number",
+      "description": "How strongly the model follows the prompt.",
+      "editor": "number",
+      "default": 1.5
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer",
+      "description": "Random seed for reproducibility. Use -1 for a random result each run.",
+      "editor": "number",
+      "default": -1
+    },
+    "samplerName": {
+      "title": "Sampler",
+      "type": "string",
+      "description": "Gathos sampler name.",
+      "editor": "textfield",
+      "default": "euler"
+    },
+    "scheduler": {
+      "title": "Scheduler",
+      "type": "string",
+      "description": "Gathos scheduler name.",
+      "editor": "textfield",
+      "default": "flux2"
+    },
+    "referenceImageMegapixels": {
+      "title": "Reference image megapixels",
+      "type": "number",
+      "description": "Resolution budget Gathos uses when reading the source photo.",
+      "editor": "number",
+      "default": 1.0
+    }
+  },
+  "required": ["apiKey", "image"]
+}

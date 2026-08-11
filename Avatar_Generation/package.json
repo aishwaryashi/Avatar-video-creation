@@ -1,0 +1,13 @@
+{
+  "name": "avatar-generator-gathos",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Apify Actor that generates a recognizable avatar from an uploaded photo using the Gathos image-to-image API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}
